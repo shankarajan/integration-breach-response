@@ -1,0 +1,34 @@
+{
+  "rules": {"rotate_every_days": 90, "review_every_days": 180},
+  "systems": {
+    "azure-copilot": {"platform": "Azure", "data": "internal"},
+    "azure-subscription": {"platform": "Azure", "data": "confidential"},
+    "aws-agent": {"platform": "AWS", "data": "internal"},
+    "bigquery": {"platform": "Google Cloud", "data": "restricted"},
+    "vcf-operations": {"platform": "VMware Cloud Foundation", "data": "internal"},
+    "servicenow": {"platform": "SaaS", "data": "confidential"},
+    "chat-widget": {"platform": "SaaS", "data": "internal"}
+  },
+  "integrations": {
+    "copilot-to-azure": {
+      "kind": "mcp", "from": "azure-copilot", "to": "azure-subscription", "owner": "cloud-team",
+      "auth": "oauth-user", "access": "write", "approval": "user confirms", "tools": ["monitor", "advisor"],
+      "public": false, "logged": true, "reviewed": "2026-11-01"
+    },
+    "aws-agent-to-bigquery": {
+      "kind": "mcp", "from": "aws-agent", "to": "bigquery", "owner": "data-team",
+      "auth": "secret", "credential": "gcp-key-1", "rotated": "2026-03-01", "access": "read",
+      "public": true, "logged": true, "reviewed": "2026-10-15"
+    },
+    "vcf-alerts-to-servicenow": {
+      "kind": "event", "from": "vcf-operations", "to": "servicenow", "owner": "ops-team",
+      "auth": "oauth-app", "credential": "snow-app", "rotated": "2026-11-10", "access": "write",
+      "public": false, "logged": true, "reviewed": "2026-11-10"
+    },
+    "chat-to-servicenow": {
+      "kind": "connector", "from": "chat-widget", "to": "servicenow", "owner": "",
+      "auth": "oauth-app", "credential": "snow-app", "rotated": "2026-11-10", "access": "read",
+      "public": true, "logged": false, "reviewed": "2026-02-01"
+    }
+  }
+}
