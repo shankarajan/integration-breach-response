@@ -48,20 +48,9 @@ You can name a system, an integration or a credential after `--compromised`.
 
 ![Workflow from an alert, through scoping and containment, to reporting](docs/architecture.svg)
 
-```mermaid
-flowchart TD
-    A[Alert or supplier notice] --> T[Write down the time]
-    T --> S[Scope: what could be reached]
-    T --> L[Save logs]
-    S --> R[Revoke, most exposed first]
-    L --> E[Find what really happened]
-    R --> E
-    E --> H[Hunt for leftovers and more secrets]
-    T --> C[Clock: which deadlines run]
-    C --> P[Counsel decides who is told]
-    E --> P
-    H --> N[Reconnect with less access]
-```
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fintegration-breach-response%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fintegration-breach-response%2Fmain%2Fdocs%2Fworkflow.drawio)
+
+![The first hours of a breach, as a flowchart](docs/workflow.svg)
 
 ## Templates
 
@@ -130,7 +119,7 @@ integration-breach-response/
 ├── templates/          playbook, evidence log, notice and exercise
 ├── examples/inventory.json   fictional systems
 ├── tests/test_breach.py
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 └── LICENSE
 ```
 
@@ -142,4 +131,4 @@ Issues and pull requests are welcome. **Never post details of a real incident.**
 
 ## License and trademarks
 
-[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor or authority named here. Product names are trademarks of their owners.
+[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor or authority named here. Diagrams were made with draw.io. Product names and icons belong to their owners.
